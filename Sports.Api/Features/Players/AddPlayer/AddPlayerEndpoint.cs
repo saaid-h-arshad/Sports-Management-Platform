@@ -6,8 +6,13 @@ using MediatR;
 public class AddPlayerEndpoint : Endpoint<AddPlayerRequest, AddPlayerResponse>
 {
     private readonly IMediator _mediator;
+    private readonly AddPlayerMapper _mapper;
 
-    public AddPlayerEndpoint(IMediator mediator) => _mediator = mediator;
+    public AddPlayerEndpoint(IMediator mediator, AddPlayerMapper mapper)
+    {
+        _mediator = mediator;
+        _mapper = mapper;
+    }
 
     public override void Configure()
     {
@@ -19,7 +24,7 @@ public class AddPlayerEndpoint : Endpoint<AddPlayerRequest, AddPlayerResponse>
         AddPlayerRequest req,
         CancellationToken ct)
     {
-        var command = new AddPlayerCommand(req.Name, req.Position, req.TeamId);
+        var command = _mapper.ToCommand(req);
         var response = await _mediator.Send(command, ct);
         await Send.OkAsync(response, ct);
     }
