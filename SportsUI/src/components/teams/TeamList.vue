@@ -1,4 +1,4 @@
-﻿<template>
+<template>
   <div class="p-8">
     <div class="flex justify-between items-center mb-6">
       <h1 class="text-2xl font-bold text-blue-600">Teams</h1>
@@ -133,7 +133,7 @@ const teams = ref<Team[]>([])
 const leagues = ref<League[]>([])
 const loading = ref(true)
 const error = ref<string | null>(null)
-const deletingId = ref<number | null>(null)
+const deletingId = ref<string | null>(null)
 const scrollEl = ref<HTMLElement | null>(null)
 
 const teamRows = computed(() => teams.value)
@@ -166,12 +166,12 @@ const fetchTeams = async () => {
   }
 }
 
-const getLeagueName = (leagueId: number) => {
+const getLeagueName = (leagueId: string) => {
   const league = leagues.value.find((l) => l.id === leagueId)
   return league?.name || 'Unknown'
 }
 
-const deleteTeam = async (id: number) => {
+const deleteTeam = async (id: string) => {
   if (confirm('Are you sure you want to delete this team?')) {
     deletingId.value = id
     try {

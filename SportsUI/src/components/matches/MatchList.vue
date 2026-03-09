@@ -1,4 +1,4 @@
-﻿<template>
+<template>
   <div class="p-8">
     <div class="flex justify-between items-center mb-6">
       <h1 class="text-2xl font-bold text-blue-600">Matches</h1>
@@ -175,7 +175,7 @@ const ROW_HEIGHT = 52
 
 const toast = useToast()
 const router = useRouter()
-const deletingId = ref<number | null>(null)
+const deletingId = ref<string | null>(null)
 const scrollEl = ref<HTMLElement | null>(null)
 
 const { data: matches, isFetching, isError, refetch } = useMatches()
@@ -199,7 +199,7 @@ const virtualizer = useVirtualizer({
 const needsScroll = computed(() => matchRows.value.length * ROW_HEIGHT > window.innerHeight * 0.7)
 
 // --- Actions ---
-const handleDelete = async (id: number) => {
+const handleDelete = async (id: string) => {
   if (!confirm('Are you sure?')) return
   deletingId.value = id
   try {
@@ -217,26 +217,26 @@ const editMatch = (match: Match) => {
   router.push(`/matches/${match.id}/edit`)
 }
 
-const getLeagueName = (leagueId: number | null) => {
-  if (!leagueId && leagueId !== 0) return 'Unknown'
-  const league = (leagues.value || []).find((l) => l.id === leagueId || String(l.id) === String(leagueId))
+const getLeagueName = (leagueId: string | null) => {
+  if (!leagueId) return 'Unknown'
+  const league = (leagues.value || []).find((l) => l.id === leagueId)
   return league?.name || 'Unknown'
 }
 
 const getMatchLeagueId = (match: Match) => {
-  const team = (teams.value || []).find((t) => t.id === match.homeTeamId || String(t.id) === String(match.homeTeamId))
+  const team = (teams.value || []).find((t) => t.id === match.homeTeamId)
   return team?.leagueId ?? null
 }
 
 const getMatchLeagueName = (match: Match) => {
   const leagueId = getMatchLeagueId(match)
-  if (!leagueId && leagueId !== 0) return 'Unknown'
+  if (!leagueId) return 'Unknown'
   return getLeagueName(leagueId)
 }
 
-const getTeamName = (teamId: number) => {
-  if (!teamId && teamId !== 0) return 'TBD'
-  const team = (teams.value || []).find((t) => t.id === teamId || String(t.id) === String(teamId))
+const getTeamName = (teamId: string) => {
+  if (!teamId) return 'TBD'
+  const team = (teams.value || []).find((t) => t.id === teamId)
   return team?.name || 'Unknown'
 }
 

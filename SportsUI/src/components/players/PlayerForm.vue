@@ -110,7 +110,7 @@ onMounted(async () => {
       console.error('Failed to load player:', error)
     }
   } else if (route.query.teamId) {
-    form.value.teamId = Number(route.query.teamId)
+    form.value.teamId = String(route.query.teamId)
   }
 })
 
@@ -121,7 +121,7 @@ const handleSubmit = async () => {
       await playerAPI.updatePlayer(routeId.value, {
         name: form.value.name,
         position: form.value.position,
-        teamId: form.value.teamId ? Number(form.value.teamId) : null,
+        teamId: form.value.teamId || null,
       })
       toast.success('Player updated')
       router.push(`/players/${routeId.value}`)
@@ -129,7 +129,7 @@ const handleSubmit = async () => {
       const response = await playerAPI.addPlayer({
         name: form.value.name,
         position: form.value.position,
-        teamId: form.value.teamId ? Number(form.value.teamId) : null,
+        teamId: form.value.teamId || null,
       })
       toast.success('Player created')
       router.push(`/players/${response.data.id}`)

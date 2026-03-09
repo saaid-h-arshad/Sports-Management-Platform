@@ -138,7 +138,7 @@ const handleDelete = async () => {
   }
 }
 
-const deleteTeam = async (id: number) => {
+const deleteTeam = async (id: string) => {
   if (confirm('Are you sure you want to delete this team?')) {
     try {
       await teamAPI.deleteTeam(id)

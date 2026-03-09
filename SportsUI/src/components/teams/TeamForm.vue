@@ -92,7 +92,7 @@ onMounted(async () => {
       console.error('Failed to load team:', error)
     }
   } else if (route.query.leagueId) {
-    form.value.leagueId = Number(route.query.leagueId)
+    form.value.leagueId = String(route.query.leagueId)
   }
 })
 
@@ -100,11 +100,11 @@ const handleSubmit = async () => {
   loading.value = true
   try {
     if (isEdit.value) {
-      await teamAPI.updateTeam(routeId.value, { name: form.value.name, leagueId: Number(form.value.leagueId) })
+      await teamAPI.updateTeam(routeId.value, { name: form.value.name, leagueId: form.value.leagueId })
       toast.success('Team updated')
       router.push(`/teams/${routeId.value}`)
     } else {
-      const response = await teamAPI.addTeam({ name: form.value.name, leagueId: Number(form.value.leagueId) })
+      const response = await teamAPI.addTeam({ name: form.value.name, leagueId: form.value.leagueId })
       toast.success('Team created')
       router.push(`/teams/${response.data.id}`)
     }

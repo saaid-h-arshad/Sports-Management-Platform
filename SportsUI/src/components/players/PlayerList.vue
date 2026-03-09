@@ -1,4 +1,4 @@
-﻿<template>
+<template>
   <div class="p-8">
     <div class="flex justify-between items-center mb-6">
       <h1 class="text-2xl font-bold text-blue-600">Players</h1>
@@ -143,7 +143,7 @@ const players = ref<Player[]>([])
 const teams = ref<Team[]>([])
 const loading = ref(true)
 const error = ref<string | null>(null)
-const deletingId = ref<number | null>(null)
+const deletingId = ref<string | null>(null)
 const scrollEl = ref<HTMLElement | null>(null)
 
 const playerRows = computed(() => players.value)
@@ -174,13 +174,13 @@ const fetchPlayers = async () => {
   }
 }
 
-const getTeamName = (teamId: number | null) => {
+const getTeamName = (teamId: string | null) => {
   if (!teamId) return 'Free Agent'
   const team = teams.value.find((t) => t.id === teamId)
   return team?.name || 'Unknown'
 }
 
-const deletePlayer = async (id: number) => {
+const deletePlayer = async (id: string) => {
   if (confirm('Are you sure you want to delete this player?')) {
     deletingId.value = id
     try {

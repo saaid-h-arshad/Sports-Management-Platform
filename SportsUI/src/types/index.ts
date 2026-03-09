@@ -1,25 +1,25 @@
 export interface League {
-  id: number
+  id: string
   name: string
 }
 
 export interface Team {
-  id: number
+  id: string
   name: string
-  leagueId: number
+  leagueId: string
 }
 
 export interface Player {
-  id: number
+  id: string
   name: string
   position: string | null
-  teamId: number | null
+  teamId: string | null
 }
 
 export interface Match {
-  id: number
-  homeTeamId: number
-  awayTeamId: number
+  id: string
+  homeTeamId: string
+  awayTeamId: string
   totalPasses: number | null
   date?: string
   status?: string
@@ -38,17 +38,17 @@ export interface PositionOption {
 // Form data types for create/edit forms
 export interface TeamFormData {
   name: string
-  leagueId: number | ''
+  leagueId: string | ''
 }
 
 export interface PlayerFormData {
   name: string
   position: string
-  teamId: number | null
+  teamId: string | null
 }
 
 export interface MatchFormData {
-  homeTeamId: number | ''
-  awayTeamId: number | ''
+  homeTeamId: string | ''
+  awayTeamId: string | ''
   totalPasses: number | null
 }

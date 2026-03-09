@@ -1,4 +1,4 @@
-﻿<template>
+<template>
   <div class="p-8">
     <div class="flex justify-between items-center mb-6">
       <h1 class="text-2xl font-bold text-blue-600">Leagues</h1>
@@ -121,7 +121,7 @@ const toast = useToast()
 const leagues = ref<League[]>([])
 const loading = ref(true)
 const error = ref<string | null>(null)
-const deletingId = ref<number | null>(null)
+const deletingId = ref<string | null>(null)
 const scrollEl = ref<HTMLElement | null>(null)
 
 const leagueRows = computed(() => leagues.value)
@@ -151,7 +151,7 @@ const fetchLeagues = async () => {
   }
 }
 
-const deleteLeague = async (id: number) => {
+const deleteLeague = async (id: string) => {
   if (confirm('Are you sure you want to delete this league?')) {
     deletingId.value = id
     try {

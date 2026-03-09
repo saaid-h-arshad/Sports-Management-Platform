@@ -153,7 +153,7 @@ const handleDelete = async () => {
   }
 }
 
-const deletePlayer = async (id: number) => {
+const deletePlayer = async (id: string) => {
   if (confirm('Are you sure you want to delete this player?')) {
     try {
       await playerAPI.deletePlayer(id)

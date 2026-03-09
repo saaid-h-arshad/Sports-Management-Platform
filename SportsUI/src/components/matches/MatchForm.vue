@@ -94,7 +94,7 @@ const router = useRouter()
 const routeId = useRouteId()
 
 const isEdit = computed(() => !!routeId.value)
-const selectedLeagueId = ref<string | number>('')
+const selectedLeagueId = ref<string>('')
 const form = ref<MatchFormData>({ homeTeamId: '', awayTeamId: '', totalPasses: null })
 
 const { data: teams } = useTeams()
@@ -152,8 +152,8 @@ const handleSubmit = async () => {
   try {
     const payload = {
       leagueId: selectedLeagueId.value,
-      homeTeamId: Number(form.value.homeTeamId),
-      awayTeamId: Number(form.value.awayTeamId),
+      homeTeamId: form.value.homeTeamId,
+      awayTeamId: form.value.awayTeamId,
       totalPasses: form.value.totalPasses != null ? form.value.totalPasses : undefined,
     }
     if (isEdit.value) {
